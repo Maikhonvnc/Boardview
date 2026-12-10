@@ -71,6 +71,9 @@ def main():
         if placas or arquivos:
             modelos[pasta] = {'placas': placas, 'arquivos': arquivos}
 
+    import importar_db3                     # placas .db3 da comunidade (sem pasta em DRONES)
+    importar_db3.mesclar_modelos(modelos, de_placa,
+                                 {b['id']: b.get('name', b['id']) for b in listados.values()})
     saida = {'modelos': modelos, 'de_placa': de_placa}
     destino = os.path.join(DV_BUILD, 'modelos.json')
     json.dump(saida, open(destino, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

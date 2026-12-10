@@ -504,3 +504,12 @@ Regra do consenso em dois lugares: `consenso.py` e `consenso_nuvem.js` (o teste 
 compara). `nuvem/nuvem.py`: enviar, tecnico, cortar, listar, backup-ligar, backup, restaurar; pede a chave
 secreta, que nunca vai para arquivo nem para o chat. O repo e PUBLICO: nada de placas, `dados/`, `HUB.html`
 nem caminhos do PC. Ao mudar JS do viewer, subir o `?v=` do `index.html`.
+
+## De onde vêm os bitmaps da comunidade
+- Autor: **github.com/bizoonydb**. Repositórios: `new2` (pasta `DJI/*.db3`, as mais novas), `new`
+  (`pcb/`, `bitmap/mini5pro.dbs`), `db` (pcb antigos, esquemas PDF), `PDFJS`, `PCNT`.
+  Viewers dele: `server515.github.io/01/2.html?file=` + bucket `pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/`.
+- O `.db3` é JSON (equs/pins/nets/evg), não SQLite. `python importar_db3.py` converte o que estiver em
+  `DigitalBoard/bizoonydb-2026-12/` para `build/DRONE/<slug>.bvr` e registra no `boards.json`/`modelos.json`.
+  Placa nova: baixar para essa pasta e pôr o arquivo em `PLACAS` + `MODELO` (o slug é a chave das
+  medições na nuvem; não renomear depois). Cobre (`layers`) de Avata2/Mavic4Pro/Mini5Pro ainda não importado.
